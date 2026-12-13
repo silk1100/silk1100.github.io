@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hiring? Start here · Mohamed Tarek Ali</title>
+  <link rel="canonical" href="https://mohamedtarekali.com/hiring.html">
+  <meta name="description" content="For recruiters and hiring managers: pick your role type and see Mohamed's most relevant projects and skills, then send a pre-filled email.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6b6a'/%3E%3Cpath d='M4 17h6l2-6 3 12 3-9 2 3h8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mohamed Tarek Ali <span>, PhD</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="hiring.html" aria-current="page">Hiring?</a>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">For recruiters &amp; hiring managers</div>
+      <h1>Find the part of my work that fits your role</h1>
+      <p class="lede">Pick the kind of role you are hiring for. You will see the three most relevant projects, the matching skills, and a pre-filled email you can send in one click.</p>
+
+      <div class="roles" role="group" aria-label="Role type">
+        <button class="role" type="button" data-role="clinical" aria-pressed="false">Clinical / Healthcare Data Scientist<small>EHR, Epic, cohorts</small></button>
+        <button class="role" type="button" data-role="mle" aria-pressed="false">ML Engineer<small>Models in production</small></button>
+        <button class="role" type="button" data-role="scientist" aria-pressed="false">Applied / Research Scientist<small>Methods and validation</small></button>
+        <button class="role" type="button" data-role="cv" aria-pressed="false">Computer Vision / Imaging<small>Pixels to measurements</small></button>
+        <button class="role" type="button" data-role="dataeng" aria-pressed="false">Data / Analytics Engineering<small>Large-data pipelines</small></button>
+      </div>
+
+      <div class="fitcard" id="fitcard" hidden aria-live="polite">
+        <div class="headline" id="fit-headline"></div>
+        <div class="fit-grid">
+          <div>
+            <h3 class="fit-projects-h">Most relevant work</h3>
+            <ul class="fit-projects" id="fit-projects"></ul>
+          </div>
+          <div class="fit-skills">
+            <h3>Matching skills</h3>
+            <div class="tags" id="fit-skills"></div>
+          </div>
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="#contact" id="fit-email">Email me about this role ↓</a>
+          <a class="btn" href="work.html">See all projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="eyebrow">Get in touch</div>
+      <h2 id="contact-h">Send me a note</h2>
+      <p class="lede">Fill in what you know. The button opens your email app with everything filled in, and nothing is sent until you press send.</p>
+      <form class="composer" id="composer" style="margin-top:22px;max-width:760px" novalidate>
+        <div class="row">
+          <div><label for="f-name">Your name</label><input id="f-name" autocomplete="name"></div>
+          <div><label for="f-company">Company</label><input id="f-company" autocomplete="organization"></div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="f-role">Role type</label>
+            <select id="f-role">
+              <option value="">Choose one…</option>
+              <option value="clinical">Clinical / Healthcare Data Scientist</option>
+              <option value="mle">ML Engineer</option>
+              <option value="scientist">Applied / Research Scientist</option>
+              <option value="cv">Computer Vision / Imaging</option>
+              <option value="dataeng">Data / Analytics Engineering</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div><label for="f-link">Link to the posting (optional)</label><input id="f-link" type="url" inputmode="url" placeholder="https://"></div>
+        </div>
+        <div><label for="f-msg">Message</label><textarea id="f-msg"></textarea></div>
+        <div class="btns" style="margin-top:4px">
+          <button class="btn primary" type="submit">Open in my email app</button>
+          <button class="btn" type="button" id="copy-email">Copy email address</button>
+        </div>
+        <p class="hint">Or write directly to <a href="mailto:bioeng.m.tarek@gmail.com">bioeng.m.tarek@gmail.com</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <section aria-labelledby="quick-h">
+    <div class="wrap">
+      <div class="eyebrow">Quick facts</div>
+      <h2 id="quick-h">What recruiters usually ask first</h2>
+      <dl class="quick" style="margin-top:20px">
+        <div><dt>Work authorization</dt><dd>US Permanent Resident. No sponsorship needed.</dd></div>
+        <div><dt>Location</dt><dd>Dallas, TX. Open to remote, hybrid, or onsite, and to relocating anywhere in the US.</dd></div>
+        <div><dt>Target roles</dt><dd>Clinical / Healthcare Data Scientist, ML Engineer, Applied Scientist, Computer Vision.</dd></div>
+        <div><dt>Education</dt><dd>PhD in Bioengineering (machine learning for structural MRI), University of Louisville.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Mohamed Tarek Ali · Dallas, TX</div>
+    <div class="links">
+      <a href="mailto:bioeng.m.tarek@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mohamed-ali-9a35a656/" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="https://github.com/silk1100" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=LXdEtBQAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function () {
+  var EMAIL = "bioeng.m.tarek@gmail.com";
+
+  // Every line below is drawn from verified project facts. Keep in sync with work.html.
+  var P = {
+    ed:        { name: "ED Admission Prediction", href: "work.html#ed", line: "LSTM + gradient-boosting model with temporal cross-validation, deployed to production through Epic." },
+    sepsis:    { name: "Auditable Sepsis Staging Pipeline", href: "work.html#sepsis", line: "Physician-defined clinical logic as tested, modular code, smoke-tested on 8.03M EHR rows." },
+    glp1:      { name: "GLP-1 / Social Vulnerability on Epic Cosmos", href: "work.html#glp1", line: "End-to-end cohort design in Cosmos SQL across millions of encounters per year; abstract submitted to NAPCRG." },
+    livestock: { name: "Livestock Measurement API", href: "work.html#livestock", line: "Depth + pose computer vision served with FastAPI and Docker on Google Cloud Run." },
+    phd:       { name: "Autism Diagnosis from Structural MRI", href: "work.html#phd", line: "Nested CV and RFECV over 1,100+ subjects from 17 sites; 0.72 vs 0.59 baseline." },
+    cognex:    { name: "Cognex Image-Quality Metric", href: "work.html#cognex", line: "Two-CNN quality score benchmarked against human inspectors." },
+    dileny:    { name: "Ultrasound Elastography (DilenyTech)", href: "work.html#dileny", line: "C++ displacement and strain imaging; US Patent 10,675,002." }
+  };
+
+  var ROLES = {
+    clinical: {
+      label: "Clinical / Healthcare Data Scientist",
+      headline: "EHR depth, Epic Cosmos cohort design, and close work with clinicians.",
+      projects: ["sepsis", "glp1", "ed"],
+      skills: ["EHR data", "Epic & Epic Cosmos", "SQL", "Polars", "DuckDB", "Databricks", "Temporal validation", "Applied statistics", "ICD-10 cohorts"]
+    },
+    mle: {
+      label: "ML Engineer",
+      headline: "Models shipped into Epic and Google Cloud Run, plus tested, config-driven pipelines.",
+      projects: ["ed", "livestock", "sepsis"],
+      skills: ["Python", "PyTorch", "FastAPI", "Docker", "GCP (Cloud Run)", "Weights & Biases", "SLURM / HPC", "pytest", "Polars"]
+    },
+    scientist: {
+      label: "Applied / Research Scientist",
+      headline: "Rigorous validation, a PhD, peer-reviewed publications, and patents.",
+      projects: ["phd", "ed", "cognex"],
+      skills: ["Nested & temporal CV", "Feature selection (RFECV)", "Gradient boosting", "LSTMs", "CNNs", "Applied statistics", "Scientific writing"]
+    },
+    cv: {
+      label: "Computer Vision / Imaging",
+      headline: "Ultrasound, brain MRI, industrial vision, and depth-and-pose measurement.",
+      projects: ["livestock", "phd", "cognex"],
+      skills: ["PyTorch", "OpenCV", "YOLOv8", "Depth estimation", "CNNs", "FreeSurfer", "Medical image analysis", "C++"]
+    },
+    dataeng: {
+      label: "Data / Analytics Engineering",
+      headline: "SQL → DuckDB/Polars → Parquet pipelines at millions-of-rows scale.",
+      projects: ["glp1", "sepsis", "ed"],
+      skills: ["SQL", "Epic Cosmos", "DuckDB", "Polars", "Parquet", "PySpark / Databricks", "Microsoft Fabric", "SLURM / HPC"]
+    }
+  };
+
+  var roleBtns = document.querySelectorAll(".role");
+  var card = document.getElementById("fitcard");
+  var selRole = document.getElementById("f-role");
+  var msg = document.getElementById("f-msg");
+  var msgTouched = false;
+  msg.addEventListener("input", function () { msgTouched = true; });
+
+  function esc(s) { var d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+  function defaultMessage(key) {
+    var r = ROLES[key];
+    if (!r) return "Hi Mohamed,\n\nI came across your portfolio and would like to talk about a role.\n\n";
+    var first = P[r.projects[0]].name;
+    return "Hi Mohamed,\n\nI'm hiring for a " + r.label + " role, and your " + first +
+      " work caught my attention. Would you be open to a short call?\n\n";
+  }
+
+  function showRole(key) {
+    var r = ROLES[key];
+    roleBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.role === key ? "true" : "false"); });
+    document.getElementById("fit-headline").textContent = r.headline;
+    document.getElementById("fit-projects").innerHTML = r.projects.map(function (k) {
+      var p = P[k];
+      return '<li><b><a href="' + p.href + '">' + esc(p.name) + "</a></b><span>" + esc(p.line) + "</span></li>";
+    }).join("");
+    document.getElementById("fit-skills").innerHTML = r.skills.map(function (s) { return "<span>" + esc(s) + "</span>"; }).join("");
+    card.hidden = false;
+    selRole.value = key;
+    if (!msgTouched) msg.value = defaultMessage(key);
+  }
+
+  roleBtns.forEach(function (b) { b.addEventListener("click", function () { showRole(b.dataset.role); }); });
+  selRole.addEventListener("change", function () {
+    if (ROLES[selRole.value]) showRole(selRole.value);
+    else if (!msgTouched) msg.value = defaultMessage(null);
+  });
+  msg.value = defaultMessage(null);
+
+  document.getElementById("composer").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var company = document.getElementById("f-company").value.trim();
+    var link = document.getElementById("f-link").value.trim();
+    var r = ROLES[selRole.value];
+    var subject = (r ? r.label + " role" : "Opportunity") + (company ? " at " + company : "") + " — via your portfolio";
+    var body = msg.value.trim() + "\n\n";
+    if (link) body += "Posting: " + link + "\n";
+    if (name || company) body += "\n" + [name, company].filter(Boolean).join(", ") + "\n";
+    window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
+
+  var toast = document.getElementById("toast");
+  function say(t) { toast.textContent = t; toast.classList.add("show"); setTimeout(function () { toast.classList.remove("show"); }, 1800); }
+  document.getElementById("copy-email").addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(function () { say("Email address copied"); }, function () { say(EMAIL); });
+    } else { say(EMAIL); }
+  });
+
+  // Allow deep links like hiring.html#role=mle
+  var m = location.hash.match(/role=(\w+)/);
+  if (m && ROLES[m[1]]) showRole(m[1]);
+})();
+</script>
+</body>
+</html>

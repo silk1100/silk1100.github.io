@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Mohamed Tarek Ali</title>
+  <link rel="canonical" href="https://mohamedtarekali.com/work.html">
+  <meta name="description" content="Projects in clinical data science, EHR pipelines, medical imaging, computer vision, and production ML, with the tools and methods used in each.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6b6a'/%3E%3Cpath d='M4 17h6l2-6 3 12 3-9 2 3h8' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Mohamed Tarek Ali <span>, PhD</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="hiring.html">Hiring?</a>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section style="padding-bottom:24px">
+    <div class="wrap">
+      <div class="eyebrow">Work</div>
+      <h1>Projects, tools, and methods</h1>
+      <p class="lede">Each project follows the same format: the problem, my approach, the tools, and the result. The badge shows the status, so you know exactly what kind of evidence you are looking at.</p>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical / EHR</button>
+        <button class="chip" type="button" data-filter="cv" aria-pressed="false">Computer Vision</button>
+        <button class="chip" type="button" data-filter="mle" aria-pressed="false">ML Engineering</button>
+        <button class="chip" type="button" data-filter="research" aria-pressed="false">Research</button>      </div>
+
+      <div class="cards">
+
+        <article class="card" id="ed" data-tags="clinical mle">
+          <div class="card-head"><span class="badge shipped">Shipped to production</span><span class="org">UT Southwestern</span></div>
+          <h3>Emergency Department Admission Prediction</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Predict whether an ED patient will be admitted, with predictions that update as events accumulate during the visit.</dd></div>
+            <div><dt>Approach</dt><dd>A classical track (CatBoost, LightGBM, XGBoost, random forest, logistic regression) and a PyTorch track that fuses static-feature embeddings with parallel LSTMs over intra-visit event streams. A custom rolling-window temporal cross-validator prevents random-split leakage.</dd></div>
+            <div><dt>Data</dt><dd>~14,000 encounters over five years (~12 GB) of hospital EHR.</dd></div>
+            <div><dt>Result</dt><dd>83% test-set accuracy. Deployed to an Epic Nebula server for use through Epic Hyperdrive in the UTSW emergency department.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>PyTorch</span><span>CatBoost</span><span>LightGBM</span><span>XGBoost</span><span>Polars</span><span>Weights &amp; Biases</span><span>SLURM / BioHPC</span><span>Streamlit</span><span>Plotly</span></dd></div>
+          </dl>
+          <div class="card-foot"><span class="note">Key lesson: clinical adoption depends on workflow integration and interface as much as on the model. Code is private and available on request.</span></div>
+        </article>
+
+        <article class="card" id="sepsis" data-tags="clinical mle">
+          <div class="card-head"><span class="badge progress">In progress</span><span class="org">UT Southwestern</span></div>
+          <h3>Auditable Sepsis Staging Pipeline</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Reconstruct infection, SIRS, organ-dysfunction, and shock timelines from longitudinal EHR data to assign progressive severity stages and support comparison with billed classifications.</dd></div>
+            <div><dt>Approach</dt><dd>Modular Strategy/Registry clinical-criteria components with configurable thresholds, temporal validity windows, deterministic handling of simultaneous events, and evidence/provenance timestamps on every output.</dd></div>
+            <div><dt>Scale</dt><dd>Smoke-tested on 8.03M longitudinal rows across 14,914 encounters, with a dedicated workflow over ~397K PaO2/FiO2-related records.</dd></div>
+            <div><dt>Collaboration</dt><dd>Translated physician definitions into executable rules and documented each methodological decision.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>Python</span><span>Polars</span><span>DuckDB</span><span>pytest</span><span>Config-driven design</span></dd></div>
+          </dl>
+          <div class="card-foot"><a href="https://github.com/UTSW-CIC/Sepsis-Analysis" target="_blank" rel="noopener">View repository →</a></div>
+        </article>
+
+        <article class="card" id="glp1" data-tags="clinical research">
+          <div class="card-head"><span class="badge complete">Completed · abstract submitted</span><span class="org">UT Southwestern · Epic Cosmos</span></div>
+          <h3>GLP-1 Eligibility &amp; Social Vulnerability</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Characterize who is eligible for GLP-1 therapy, who starts it, and how coverage and social vulnerability differ across groups from 2020 to 2026.</dd></div>
+            <div><dt>Approach</dt><dd>Designed the end-to-end cohort: Cosmos SQL with explicit inclusion/exclusion criteria, BMI- and diagnosis-based eligibility, ICD-10 comorbidity flags, and earliest-GLP-1-order exposure logic. Reworked heavy queries into staged, date-bounded pipelines.</dd></div>
+            <div><dt>Scale</dt><dd>Millions of encounters and hundreds of thousands of patients per year, combined into one multi-year Parquet dataset.</dd></div>
+            <div><dt>Result</dt><dd>Abstract submitted to NAPCRG (North American Primary Care Research Group).</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>Epic Cosmos SQL</span><span>DuckDB</span><span>Polars</span><span>Parquet (Zstd)</span><span>Lazy evaluation</span></dd></div>
+          </dl>
+          <div class="card-foot"><span class="note">An observational, descriptive study of patterns. It does not estimate causal effects.</span></div>
+        </article>
+
+        <article class="card" id="livestock" data-tags="cv mle">
+          <div class="card-head"><span class="badge shipped">Shipped to production</span><span class="org">Freelance · 2025</span></div>
+          <h3>Livestock Measurement API</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Estimate cattle body measurements from images and video.</dd></div>
+            <div><dt>Approach</dt><dd>Apple DepthPro depth estimation combined with YOLOv8-Pose keypoints, with OpenCV pre/post-processing and background removal.</dd></div>
+            <div><dt>Engineering</dt><dd>Async FastAPI with URL and upload endpoints, hybrid GPU/CPU execution, GPU-memory cleanup, health and monitoring endpoints, and a pytest suite. Containerized with Docker and deployed to Google Cloud Run and a VPS, with event-driven integration through Cloud Functions and Firestore.</dd></div>
+            <div><dt>Result</dt><dd>~3–5 s per image on GPU, ~8 FPS video frame extraction. Delivered solo in two weeks.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>PyTorch</span><span>YOLOv8-Pose</span><span>DepthPro</span><span>OpenCV</span><span>FastAPI</span><span>Docker</span><span>Cloud Run</span><span>Firestore</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="card" id="phd" data-tags="research cv">
+          <div class="card-head"><span class="badge research">Research</span><span class="org">PhD · University of Louisville</span></div>
+          <h3>Autism Diagnosis from Structural MRI</h3>
+          <dl>
+            <div><dt>Pipeline</dt><dd>3D MRI → FreeSurfer (skull stripping, segmentation, cortical reconstruction, Desikan-Killiany parcellation) → 544 morphometric features → RFECV across four estimators → ensemble classifier → LIME explanations → per-subject physician-facing report.</dd></div>
+            <div><dt>Validation</dt><dd>Nested cross-validation plus a held-out test set, with subject- and site-level QC across 1,100+ subjects from 17 ABIDE I sites.</dd></div>
+            <div><dt>Result</dt><dd>~0.72 balanced accuracy vs. ~0.59 published baseline. John M. Houchens Prize for best dissertation.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>FreeSurfer</span><span>nibabel</span><span>scikit-learn</span><span>LIME</span><span>NumPy</span><span>pandas</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="card" id="cognex" data-tags="cv research">
+          <div class="card-head"><span class="badge research">Industrial R&amp;D</span><span class="org">Cognex · 2022</span></div>
+          <h3>Learned Image-Quality Metric</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Score image quality automatically to reduce reliance on manual visual inspection.</dd></div>
+            <div><dt>Approach</dt><dd>A two-CNN image-quality metric benchmarked against human inspectors, plus C++/Python/OpenCV sandbox tooling. Built within a Scrum team.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>PyTorch</span><span>OpenCV</span><span>PIL</span><span>C++</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="card" id="dileny" data-tags="cv">
+          <div class="card-head"><span class="badge research">Product R&amp;D</span><span class="org">DilenyTech · 2015–2017</span></div>
+          <h3>Ultrasound Elastography Software</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Estimate tissue displacement and strain from standard B-mode ultrasound.</dd></div>
+            <div><dt>Approach</dt><dd>As co-founder, I owned R&amp;D from algorithm to product: C++/Qt/OpenCV/OpenMP software that estimates tissue displacement from B-mode cineloops and computes strain images, ported from an original MATLAB tracking algorithm.</dd></div>
+            <div><dt>Result</dt><dd>US Patent 10,675,002 (co-inventor). DilenyTech was acquired by Astute Imaging in 2022, after I left.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>C++</span><span>Qt</span><span>OpenCV</span><span>OpenMP</span><span>MATLAB</span></dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="methods-h">
+    <div class="wrap">
+      <div class="eyebrow">Methods index</div>
+      <h2 id="methods-h">Algorithms and methods, and where I used them</h2>
+      <div class="table-wrap" style="margin-top:20px">
+        <table>
+          <thead><tr><th>Method</th><th>Used in</th></tr></thead>
+          <tbody>
+            <tr><td>Gradient boosting (CatBoost, LightGBM, XGBoost)</td><td><a href="#ed">ED Admission</a></td></tr>
+            <tr><td>LSTMs, sequence models, and embedding fusion</td><td><a href="#ed">ED Admission</a></td></tr>
+            <tr><td>Rolling-window temporal cross-validation</td><td><a href="#ed">ED Admission</a></td></tr>
+            <tr><td>Nested cross-validation and RFECV feature selection</td><td><a href="#phd">Autism from MRI</a></td></tr>
+            <tr><td>LIME interpretability</td><td><a href="#phd">Autism from MRI</a></td></tr>
+            <tr><td>Temporal state reconstruction and rule-based clinical logic</td><td><a href="#sepsis">Sepsis Pipeline</a></td></tr>
+            <tr><td>Observational cohort design</td><td><a href="#glp1">GLP-1 / SVI</a></td></tr>
+            <tr><td>CNNs for image-quality scoring</td><td><a href="#cognex">Cognex</a></td></tr>
+            <tr><td>Monocular depth estimation and pose keypoints</td><td><a href="#livestock">Livestock API</a></td></tr>
+            <tr><td>Displacement tracking and strain imaging</td><td><a href="#dileny">DilenyTech</a></td></tr>          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="eyebrow">Skills by depth</div>
+      <h2 id="skills-h">What I know, and how well</h2>
+      <p class="lede">Grouped honestly, so you can tell daily tools from ones I'm still learning.</p>
+      <div class="depth" style="margin-top:20px">
+        <div>
+          <h3><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span> Deep</h3>
+          <div class="tags"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>NumPy</span><span>Gradient boosting</span><span>CNNs</span><span>Medical image analysis</span><span>FreeSurfer</span><span>OpenCV</span><span>Feature engineering &amp; selection</span><span>Validation design</span><span>Applied statistics</span><span>Scientific writing</span></div>
+        </div>
+        <div>
+          <h3><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span> Working</h3>
+          <div class="tags"><span>SQL</span><span>Polars</span><span>DuckDB</span><span>PySpark / Databricks</span><span>Microsoft Fabric</span><span>Epic &amp; Epic Cosmos</span><span>EHR data</span><span>LSTMs</span><span>FastAPI</span><span>Docker</span><span>GCP</span><span>SLURM / HPC</span><span>Weights &amp; Biases</span><span>Streamlit / Plotly</span><span>YOLOv8</span><span>Hugging Face</span><span>TensorFlow / Keras</span><span>C++</span><span>MATLAB</span><span>Git</span><span>pytest</span></div>
+        </div>
+        <div>
+          <h3><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span> Currently learning</h3>
+          <div class="tags"><span>Agentic &amp; compound AI systems</span><span>Training &amp; adapting language models</span><span>LLMOps &amp; production AI integration</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pubs-h">
+    <div class="wrap">
+      <div class="eyebrow" id="pubs-h">Publications &amp; recognition</div>
+      <div class="strip" style="margin-top:14px">
+        <div><b>6</b><span>Journal articles</span></div>
+        <div><b>5</b><span>Conference papers</span></div>
+        <div><b>2</b><span>Book chapters</span></div>
+        <div><b>1 + 1</b><span>US patent issued + application</span></div>
+        <div><b>Epic</b><span>Physician Builder certified</span></div>
+      </div>
+      <p style="margin-top:22px"><a href="https://scholar.google.com/citations?user=LXdEtBQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Full list on Google Scholar →</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Mohamed Tarek Ali · Dallas, TX</div>
+    <div class="links">
+      <a href="mailto:bioeng.m.tarek@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/mohamed-ali-9a35a656/" rel="me noopener" target="_blank">LinkedIn</a>
+      <a href="https://github.com/silk1100" rel="me noopener" target="_blank">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=LXdEtBQAAAAJ&amp;hl=en" rel="noopener" target="_blank">Google Scholar</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var chips = document.querySelectorAll(".chip");
+    var cards = document.querySelectorAll(".card");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.getAttribute("data-filter");
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", c === chip ? "true" : "false"); });
+        cards.forEach(function (card) {
+          var tags = card.getAttribute("data-tags").split(" ");
+          card.hidden = !(f === "all" || tags.indexOf(f) !== -1);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

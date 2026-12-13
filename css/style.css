@@ -1,22 +1,26 @@
-
+/* ==========================================================================
+   Mohamed Tarek Ali — portfolio
+   Theme: "Evidence-based" — calm clinical palette, serif headings, one teal accent
+   ========================================================================== */
 
 :root {
-  --bg: #fbfaf7;
+  --bg: #faf7f2;
   --surface: #ffffff;
-  --surface-2: #f3f1ec;
-  --ink: #1b2425;
-  --muted: #5a6667;
-  --line: #e2dfd8;
-  --accent: #0e6b6a;
+  --surface-2: #f3eee6;
+  --ink: #1d2340;
+  --muted: #5d6178;
+  --line: #e6dfd3;
+  --accent: #c2410c;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f0ef;
+  --accent-soft: #fdeee6;
   --amber: #8a5a00;
   --amber-soft: #fbf0d9;
-  --slate: #3f4c66;
-  --slate-soft: #e8ecf4;
+  --slate: #4338ca;
+  --slate-soft: #eceafd;
   --plum: #6b3f70;
   --plum-soft: #f3e9f4;
-  --shadow: 0 1px 2px rgba(20, 30, 30, .04), 0 6px 24px rgba(20, 30, 30, .06);
+  --grid: rgba(67, 56, 202, .07);
+  --shadow: 0 1px 2px rgba(29, 35, 64, .05), 0 8px 24px rgba(29, 35, 64, .07);
   --radius: 14px;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -26,42 +30,44 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1314;
-    --surface: #151c1d;
-    --surface-2: #1b2425;
-    --ink: #e6ecec;
-    --muted: #9aa9a9;
-    --line: #273233;
-    --accent: #4db6af;
-    --accent-ink: #062322;
-    --accent-soft: #15302f;
-    --amber: #e8b75c;
-    --amber-soft: #2d2412;
-    --slate: #a9b7d6;
-    --slate-soft: #1d2433;
+    --bg: #12142b;
+    --surface: #1a1d3a;
+    --surface-2: #212547;
+    --ink: #ece9f7;
+    --muted: #a3a6c4;
+    --line: #2c3058;
+    --accent: #ff8a5c;
+    --accent-ink: #1f0d05;
+    --accent-soft: #3a2232;
+    --amber: #f2c46d;
+    --amber-soft: #352b1d;
+    --slate: #a5b4fc;
+    --slate-soft: #252a52;
     --plum: #d6a8db;
-    --plum-soft: #2a1d2c;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+    --plum-soft: #2d2142;
+    --grid: rgba(165, 180, 252, .06);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e1314;
-  --surface: #151c1d;
-  --surface-2: #1b2425;
-  --ink: #e6ecec;
-  --muted: #9aa9a9;
-  --line: #273233;
-  --accent: #4db6af;
-  --accent-ink: #062322;
-  --accent-soft: #15302f;
-  --amber: #e8b75c;
-  --amber-soft: #2d2412;
-  --slate: #a9b7d6;
-  --slate-soft: #1d2433;
+  --bg: #12142b;
+  --surface: #1a1d3a;
+  --surface-2: #212547;
+  --ink: #ece9f7;
+  --muted: #a3a6c4;
+  --line: #2c3058;
+  --accent: #ff8a5c;
+  --accent-ink: #1f0d05;
+  --accent-soft: #3a2232;
+  --amber: #f2c46d;
+  --amber-soft: #352b1d;
+  --slate: #a5b4fc;
+  --slate-soft: #252a52;
   --plum: #d6a8db;
-  --plum-soft: #2a1d2c;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 24px rgba(0, 0, 0, .25);
+  --plum-soft: #2d2142;
+  --grid: rgba(165, 180, 252, .06);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .28);
   color-scheme: dark;
 }
 
@@ -96,7 +102,7 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 8px; }
 
 /* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(1.2) blur(8px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
 .brand { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand span { color: var(--muted); font-weight: 400; }
@@ -269,3 +275,61 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); ou
 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .92rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
 .toast.show { opacity: 1; }
+
+/* ==========================================================================
+   Curious mind — light motion + learning curve
+   ========================================================================== */
+
+/* Hero backdrop: notebook graph paper fading out */
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 30%, transparent 100%);
+}
+
+/* Highlighted phrase (static marker stroke) */
+.mark { background-image: linear-gradient(color-mix(in srgb, var(--accent) 26%, transparent), color-mix(in srgb, var(--accent) 26%, transparent)); background-repeat: no-repeat; background-size: 100% 36%; background-position: 0 90%; padding: 0 2px; }
+
+/* Portrait: offset indigo block behind the photo */
+.portrait::before { inset: 16px -16px -16px 16px; border: 0; background: var(--slate-soft); opacity: 1; }
+
+/* Learning curve (static staircase) */
+.climb-wrap { margin-top: 44px; }
+.climb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 14px; }
+.climb-head h2 { font-size: 1.25rem; margin: 0; }
+.climb-head p { margin: 0; color: var(--muted); font-size: .9rem; }
+.climb { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; align-items: end; }
+.climb li { display: flex; flex-direction: column; gap: 10px; }
+.climb .yr { font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.climb b { display: block; font-family: var(--serif); font-size: 1.05rem; line-height: 1.25; }
+.climb small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4; margin-top: 2px; }
+.climb .bar { height: calc(var(--h) * 30px); border-radius: 10px 10px 4px 4px; background: color-mix(in srgb, var(--accent) calc(var(--h) * 18%), var(--surface-2)); }
+.climb li.next .bar { background: transparent; border: 2px dashed var(--slate); }
+.climb li.next b { color: var(--slate); }
+.climb li.next .yr { color: var(--slate); font-weight: 600; }
+@media (max-width: 720px) {
+  .climb { grid-template-columns: 1fr; gap: 14px; }
+  .climb li { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .climb .bar { order: 2; height: 8px; width: calc(var(--h) * 20%); border-radius: 999px; }
+  .climb li.next .bar { border-width: 2px; height: 10px; }
+}
+
+/* Reveal on scroll (opacity/transform only — cheap) */
+.fx .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+.fx .reveal.in { opacity: 1; transform: none; }
+.fx .reveal.d1 { transition-delay: .08s; }
+
+/* Timeline progress */
+.timeline::after { content: ""; position: absolute; left: 7px; top: 6px; width: 2px; height: calc(100% - 12px); background: var(--accent); }
+.fx .timeline::after { height: max(0px, calc(var(--fill, 0%) - 12px)); }
+.timeline li::before { z-index: 1; }
+.fx .timeline li.lit::before { background: var(--accent); }
+
+/* Gentle hover lift (no transforms on scroll, no JS) */
+.card, .tile, .interest, .role { transition: border-color .2s, box-shadow .2s; }
+.card:hover, .tile:hover, .interest:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+
+.tile .big .num { font-variant-numeric: tabular-nums; }

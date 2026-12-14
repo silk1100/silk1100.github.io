@@ -65,7 +65,7 @@
           <dl>
             <div><dt>Problem</dt><dd>Reconstruct infection, SIRS, organ-dysfunction, and shock timelines from longitudinal EHR data to assign progressive severity stages and support comparison with billed classifications.</dd></div>
             <div><dt>Approach</dt><dd>Modular Strategy/Registry clinical-criteria components with configurable thresholds, temporal validity windows, deterministic handling of simultaneous events, and evidence/provenance timestamps on every output.</dd></div>
-            <div><dt>Scale</dt><dd>Smoke-tested on 8.03M longitudinal rows across 14,914 encounters, with a dedicated workflow over ~397K PaO2/FiO2-related records.</dd></div>
+            <div><dt>Scale</dt><dd>Processes ~28M longitudinal EHR rows, with a dedicated workflow over ~397K PaO2/FiO2-related records.</dd></div>
             <div><dt>Collaboration</dt><dd>Translated physician definitions into executable rules and documented each methodological decision.</dd></div>
             <div><dt>Tools</dt><dd class="tools"><span>Python</span><span>Polars</span><span>DuckDB</span><span>pytest</span><span>Config-driven design</span></dd></div>
           </dl>
@@ -148,11 +148,11 @@
 
         <article class="card" id="cognex" data-tags="cv research">
           <div class="card-head"><span class="badge research">Industrial R&amp;D</span><span class="org">Cognex · 2022</span></div>
-          <h3>Learned Image-Quality Metric</h3>
+          <h3>Barcode-Preserving Image Stitching</h3>
           <dl>
-            <div><dt>Problem</dt><dd>Score image quality automatically to reduce reliance on manual visual inspection.</dd></div>
-            <div><dt>Approach</dt><dd>A two-CNN image-quality metric benchmarked against human inspectors, plus C++/Python/OpenCV sandbox tooling. Built within a Scrum team.</dd></div>
-            <div><dt>Tools</dt><dd class="tools"><span>PyTorch</span><span>OpenCV</span><span>PIL</span><span>C++</span></dd></div>
+            <div><dt>Problem</dt><dd>Boxes move fast on a conveyor and are captured in several images. The images must be stitched so every barcode is joined correctly and still scans.</dd></div>
+            <div><dt>Approach</dt><dd>Implemented a classical image-stitching algorithm in C++ with OpenCV. Then built a CNN with transfer learning, trained on a local dataset of about 100 images, and compared the two approaches. Built within a Scrum team.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>C++</span><span>OpenCV</span><span>CNNs</span><span>Transfer learning</span></dd></div>
           </dl>
         </article>
 
@@ -186,7 +186,7 @@
             <tr><td>LIME interpretability</td><td><a href="#phd">Autism from MRI</a></td></tr>
             <tr><td>Temporal state reconstruction and rule-based clinical logic</td><td><a href="#sepsis">Sepsis Pipeline</a></td></tr>
             <tr><td>Observational cohort design</td><td><a href="#glp1">GLP-1 / SVI</a></td></tr>
-            <tr><td>CNNs for image-quality scoring</td><td><a href="#cognex">Cognex</a></td></tr>
+            <tr><td>Image stitching: classical vs. CNN</td><td><a href="#cognex">Cognex</a></td></tr>
             <tr><td>Transfer learning for object detection (COCO vs DocLayNet pretraining)</td><td><a href="#sliceme">SliceME</a></td></tr>
             <tr><td>Controlled experiment design with a measured noise floor</td><td><a href="#sliceme">SliceME</a></td></tr>
             <tr><td>Async task queues, idempotent inference, and transactional quota accounting</td><td><a href="#sliceme">SliceME</a></td></tr>

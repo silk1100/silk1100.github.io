@@ -136,6 +136,7 @@
     ed:        { name: "ED Admission Prediction", href: "work.html#ed", line: "LSTM + gradient-boosting model with temporal cross-validation, deployed to production through Epic." },
     sepsis:    { name: "Auditable Sepsis Staging Pipeline", href: "work.html#sepsis", line: "Physician-defined clinical logic as tested, modular code, smoke-tested on 8.03M EHR rows." },
     glp1:      { name: "GLP-1 / Social Vulnerability on Epic Cosmos", href: "work.html#glp1", line: "End-to-end cohort design in Cosmos SQL across millions of encounters per year; abstract submitted to NAPCRG." },
+    sliceme:   { name: "SliceME: AI Email-Design Slicing", href: "work.html#sliceme", line: "YOLOv8 fine-tuning with MLflow-tracked experiments, served through async FastAPI + Celery on serverless GPUs with Stripe billing." },
     livestock: { name: "Livestock Measurement API", href: "work.html#livestock", line: "Depth + pose computer vision served with FastAPI and Docker on Google Cloud Run." },
     phd:       { name: "Autism Diagnosis from Structural MRI", href: "work.html#phd", line: "Nested CV and RFECV over 1,100+ subjects from 17 sites; 0.72 vs 0.59 baseline." },
     cognex:    { name: "Cognex Image-Quality Metric", href: "work.html#cognex", line: "Two-CNN quality score benchmarked against human inspectors." },
@@ -151,9 +152,9 @@
     },
     mle: {
       label: "ML Engineer",
-      headline: "Models shipped into Epic and Google Cloud Run, plus tested, config-driven pipelines.",
-      projects: ["ed", "livestock", "sepsis"],
-      skills: ["Python", "PyTorch", "FastAPI", "Docker", "GCP (Cloud Run)", "Weights & Biases", "SLURM / HPC", "pytest", "Polars"]
+      headline: "End-to-end ML systems: from fine-tuning and experiment tracking to async GPU inference, authentication, and billing.",
+      projects: ["sliceme", "ed", "livestock"],
+      skills: ["Python", "PyTorch", "FastAPI", "Celery & Redis", "MLflow", "Docker", "GCP / RunPod", "PostgreSQL", "pytest", "SLURM / HPC"]
     },
     scientist: {
       label: "Applied / Research Scientist",
@@ -164,7 +165,7 @@
     cv: {
       label: "Computer Vision / Imaging",
       headline: "Ultrasound, brain MRI, industrial vision, and depth-and-pose measurement.",
-      projects: ["livestock", "phd", "cognex"],
+      projects: ["sliceme", "livestock", "phd"],
       skills: ["PyTorch", "OpenCV", "YOLOv8", "Depth estimation", "CNNs", "FreeSurfer", "Medical image analysis", "C++"]
     },
     dataeng: {

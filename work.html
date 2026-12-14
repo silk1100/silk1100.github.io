@@ -40,7 +40,9 @@
         <button class="chip" type="button" data-filter="clinical" aria-pressed="false">Clinical / EHR</button>
         <button class="chip" type="button" data-filter="cv" aria-pressed="false">Computer Vision</button>
         <button class="chip" type="button" data-filter="mle" aria-pressed="false">ML Engineering</button>
-        <button class="chip" type="button" data-filter="research" aria-pressed="false">Research</button>      </div>
+        <button class="chip" type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI / LLM</button>
+      </div>
 
       <div class="cards">
 
@@ -81,6 +83,44 @@
             <div><dt>Tools</dt><dd class="tools"><span>Epic Cosmos SQL</span><span>DuckDB</span><span>Polars</span><span>Parquet (Zstd)</span><span>Lazy evaluation</span></dd></div>
           </dl>
           <div class="card-foot"><span class="note">An observational, descriptive study of patterns. It does not estimate causal effects.</span></div>
+        </article>
+
+        <article class="card" id="agent" data-tags="ai clinical">
+          <div class="card-head"><span class="badge progress">Prototype · in progress</span><span class="org">UT Southwestern · Solo developer</span></div>
+          <h3>Clinical Data Request Agent</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Clinicians' research questions often reach analysts as loose requests, and several meetings pass before anyone can write a query.</dd></div>
+            <div><dt>Approach</dt><dd>An LLM agent that interviews the clinician and builds a structured data request: cohort entry, inclusion and exclusion criteria with time windows, exposure, comparator, outcome, and variables. Python controls the conversation; the LLM only extracts, phrases, and summarizes. The agent guides and never decides: every definition comes from the clinician.</dd></div>
+            <div><dt>Safeguards</dt><dd>Every captured value is verified against the clinician's exact words. Numbers and medical codes the clinician never typed are rejected. Deterministic study-design checks flag problems such as immortal-time bias or an outcome measured at baseline.</dd></div>
+            <div><dt>Evaluation</dt><dd>A test bench where an LLM plays a simulated clinician with a hidden study card, and an LLM-as-judge flags invented, contradicted, or missed values.</dd></div>
+            <div><dt>Knowledge layer</dt><dd>Domain guidance lives in a separate knowledge file. An offline extraction pipeline is in development: slides and lecture transcripts are aligned, distilled by an LLM into quote-verified items, then reviewed by a human.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>Python</span><span>OpenAI-compatible LLM API</span><span>Pydantic</span><span>YAML</span><span>pandas</span><span>Jupyter</span></dd></div>
+          </dl>
+          <div class="card-foot"><span class="note">Being built for researchers across UT Southwestern.</span></div>
+        </article>
+
+        <article class="card" id="medlm" data-tags="ai clinical research">
+          <div class="card-head"><span class="badge progress">In progress · 2026–2027</span><span class="org">UT Southwestern · Solo developer</span></div>
+          <h3>Medical Event Language Model</h3>
+          <dl>
+            <div><dt>Question</dt><dd>Can a language model that reads a patient's history as a sequence of medical events, rather than words, forecast what happens next?</dd></div>
+            <div><dt>Approach</dt><dd>Replicating the approach of Epic's Curiosity / CoMET on institutional OMOP data: tokenize patient timelines (diagnoses, medications, labs, procedures, time gaps), pretrain a decoder-only transformer from scratch, and make predictions by generating many possible future timelines.</dd></div>
+            <div><dt>Evaluation plan</dt><dd>Next-event prediction performance, plus clinical tasks such as diagnosis prediction, prognosis, length of stay, and readmission, compared against supervised baselines.</dd></div>
+            <div><dt>Planned tools</dt><dd class="tools"><span>PyTorch</span><span>OMOP CDM</span><span>GPU cluster (HPC)</span></dd></div>
+          </dl>
+          <div class="card-foot"><a href="https://arxiv.org/abs/2508.12104" target="_blank" rel="noopener">Reference paper: Waxler et al., 2025 →</a></div>
+        </article>
+
+        <article class="card" id="sliceme" data-tags="cv mle">
+          <div class="card-head"><span class="badge progress">Pre-launch · in testing</span><span class="org">Side project · 2025–present · Sole developer</span></div>
+          <h3>SliceME: AI Email-Design Slicing</h3>
+          <dl>
+            <div><dt>Problem</dt><dd>Marketers cut email designs into image sections by hand before every campaign.</dd></div>
+            <div><dt>Model</dt><dd>Fine-tuned YOLOv8 to detect layout components (hero, body, CTA, logo, product, footer) on full, extreme-aspect-ratio email screenshots. Found train/validation leakage in the existing pipeline and rebuilt it with seeded, image-level splits and a hashed data snapshot per run.</dd></div>
+            <div><dt>Experiments</dt><dd>MLflow-tracked runs changing one variable at a time, with a control run to measure environment noise before trusting any difference. Document-layout pretraining (DocLayNet) beat both COCO pretraining and a larger model: mAP50-95 0.527 vs 0.487 on the validation set.</dd></div>
+            <div><dt>Engineering</dt><dd>Async inference with FastAPI, Celery, and Redis on serverless GPUs; idempotent workers; fail-closed JWT authentication; Stripe subscriptions with an atomic, race-safe usage-quota ledger; ONNX export for in-browser inference; ~120 automated tests.</dd></div>
+            <div><dt>Tools</dt><dd class="tools"><span>PyTorch</span><span>YOLOv8</span><span>MLflow</span><span>ONNX</span><span>FastAPI</span><span>Celery</span><span>Redis</span><span>PostgreSQL</span><span>Stripe</span><span>RunPod</span><span>Docker</span></dd></div>
+          </dl>
         </article>
 
         <article class="card" id="livestock" data-tags="cv mle">
@@ -147,8 +187,14 @@
             <tr><td>Temporal state reconstruction and rule-based clinical logic</td><td><a href="#sepsis">Sepsis Pipeline</a></td></tr>
             <tr><td>Observational cohort design</td><td><a href="#glp1">GLP-1 / SVI</a></td></tr>
             <tr><td>CNNs for image-quality scoring</td><td><a href="#cognex">Cognex</a></td></tr>
+            <tr><td>Transfer learning for object detection (COCO vs DocLayNet pretraining)</td><td><a href="#sliceme">SliceME</a></td></tr>
+            <tr><td>Controlled experiment design with a measured noise floor</td><td><a href="#sliceme">SliceME</a></td></tr>
+            <tr><td>Async task queues, idempotent inference, and transactional quota accounting</td><td><a href="#sliceme">SliceME</a></td></tr>
             <tr><td>Monocular depth estimation and pose keypoints</td><td><a href="#livestock">Livestock API</a></td></tr>
-            <tr><td>Displacement tracking and strain imaging</td><td><a href="#dileny">DilenyTech</a></td></tr>          </tbody>
+            <tr><td>Displacement tracking and strain imaging</td><td><a href="#dileny">DilenyTech</a></td></tr>
+            <tr><td>LLM agent with code-controlled flow and quote-verified extraction</td><td><a href="#agent">Clinical Data Request Agent</a></td></tr>
+            <tr><td>Simulated-user testing and LLM-as-judge evaluation</td><td><a href="#agent">Clinical Data Request Agent</a></td></tr>
+            <tr><td>Generative transformer pretraining on medical events (in progress)</td><td><a href="#medlm">Medical Event Language Model</a></td></tr>          </tbody>
         </table>
       </div>
     </div>
@@ -166,7 +212,7 @@
         </div>
         <div>
           <h3><span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span> Working</h3>
-          <div class="tags"><span>SQL</span><span>Polars</span><span>DuckDB</span><span>PySpark / Databricks</span><span>Microsoft Fabric</span><span>Epic &amp; Epic Cosmos</span><span>EHR data</span><span>LSTMs</span><span>FastAPI</span><span>Docker</span><span>GCP</span><span>SLURM / HPC</span><span>Weights &amp; Biases</span><span>Streamlit / Plotly</span><span>YOLOv8</span><span>Hugging Face</span><span>TensorFlow / Keras</span><span>C++</span><span>MATLAB</span><span>Git</span><span>pytest</span></div>
+          <div class="tags"><span>SQL</span><span>Polars</span><span>DuckDB</span><span>PySpark / Databricks</span><span>Microsoft Fabric</span><span>Epic &amp; Epic Cosmos</span><span>EHR data</span><span>LSTMs</span><span>FastAPI</span><span>Celery &amp; Redis</span><span>PostgreSQL &amp; Alembic</span><span>MLflow</span><span>ONNX</span><span>Docker</span><span>GCP</span><span>RunPod</span><span>SLURM / HPC</span><span>Weights &amp; Biases</span><span>Streamlit / Plotly</span><span>YOLOv8</span><span>Hugging Face</span><span>TensorFlow / Keras</span><span>C++</span><span>MATLAB</span><span>Git</span><span>pytest</span></div>
         </div>
         <div>
           <h3><span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i></span> Currently learning</h3>
